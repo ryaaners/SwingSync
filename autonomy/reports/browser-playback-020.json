@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "execution": "020",
+  "state": "completed-manual-playback-and-synthetic-browser-verification",
+  "scope": "Software behavior only; no human labels, golf accuracy, model inference or coaching validation",
+  "implementation_sha256": {
+    "frontend/src/App.tsx": "5600a3f45a662cbaac6e08bab3ce954fc78460449bf9130524b43ba1b71e977d",
+    "frontend/src/EventReview.tsx": "d21762e05c87555ee7aaee02d4da11319630539ccdf7a788b2d0af3a9e9abb45",
+    "frontend/src/playbackTimeline.ts": "20bd67ad16b1afe1a19799937229d41be4b466f2da85eeff537eed75af67877e",
+    "frontend/src/playbackTimeline.test.mjs": "55a88acff0902d99394658cb4f60d8fc330f80ddd8a9b922ab1c22750a8d6e8a",
+    "frontend/package.json": "098b2ca2d6693729543591ba392d97bf45ee6afb27260703fe420fe4bc97edb0",
+    "scripts/demo_browser.py": "4797ab6605376ed8eec48090d22219e13bc99a4b38c3103ecbb20f781fc1e2cc",
+    "scripts/browser_playback.mjs": "a9feb02331bd2fd26faf232eedd85c7e1d482909ab5329c3722b00c7ecccf629",
+    "tests/test_browser_demo.py": "288b90bb34c94c5840ec9ab04d2763f76490119b93be350a337f6aec6b3dfc42"
+  },
+  "checks": {
+    "locked_base_passed": 656,
+    "base_optional_skips": 21,
+    "frontend_passed": 23,
+    "typecheck": "passed",
+    "production_build": "passed",
+    "ruff": "passed",
+    "browser_script_syntax": "passed",
+    "harness_admission_tests": 3,
+    "independent_vfr_oracle_lookups": 199000
+  },
+  "native_browser_qa": {
+    "job_id": "ac3819d5276b46368793635c4ee4eca7",
+    "run_sha256": "e0dedb495b9633b487ea0c1f5b983e0f04b69c336e17cc8dee8d32a4a8722785",
+    "result_sha256": "23a38712ab647692e2790a4f9973abda31fc39eac665718300a06d5d1a3e7b35",
+    "fixture_sha256": "830262196f4cdf5bab86928973f4fa76144d1346f629aefc6abdb4521cb8e2cb",
+    "native_frames": [
+      {
+        "frame_index": 0,
+        "pts": 80000,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.0
+      },
+      {
+        "frame_index": 1,
+        "pts": 80640,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.04
+      },
+      {
+        "frame_index": 2,
+        "pts": 81600,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.1
+      },
+      {
+        "frame_index": 3,
+        "pts": 82880,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.18
+      },
+      {
+        "frame_index": 4,
+        "pts": 84800,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.3
+      },
+      {
+        "frame_index": 5,
+        "pts": 87680,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.48
+      },
+      {
+        "frame_index": 6,
+        "pts": 91200,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.7
+      },
+      {
+        "frame_index": 7,
+        "pts": 93280,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.83
+      },
+      {
+        "frame_index": 8,
+        "pts": 95040,
+        "time_base_numerator": 1,
+        "time_base_denominator": 16000,
+        "seconds": 5.94
+      }
+    ],
+    "frontend_sha256": {
+      "assets/index-DK9Nwag6.css": "3bf4ac6479236d7e97976e4a5dea30d3ac292933a6cf1c8123424969d04e19aa",
+      "assets/index-DnN3kyr2.js": "01c1048f9d1e1c08b882ca1a2560317f2db5c431b5d4a3b08200ed73e4710750",
+      "index.html": "0d22e2ba6937a22567374385468fbf8913d53b962c789eaadb45768ca60b170d"
+    },
+    "node": "v24.15.0",
+    "playwright": "1.62.1",
+    "browser": "158.0.4370.33",
+    "channel": "msedge",
+    "canvas_samples": [
+      {
+        "expected_frame": 0,
+        "requested_relative_seconds": 0.020000000000000018,
+        "requested_browser_seconds": 5.02,
+        "browser_time": 5.02,
+        "rgb": [
+          44,
+          160,
+          89
+        ]
+      },
+      {
+        "expected_frame": 3,
+        "requested_relative_seconds": 0.23999999999999977,
+        "requested_browser_seconds": 5.24,
+        "browser_time": 5.24,
+        "rgb": [
+          105,
+          160,
+          89
+        ]
+      },
+      {
+        "expected_frame": 5,
+        "requested_relative_seconds": 0.5900000000000003,
+        "requested_browser_seconds": 5.59,
+        "browser_time": 5.59,
+        "rgb": [
+          145,
+          161,
+          89
+        ]
+      },
+      {
+        "expected_frame": 8,
+        "requested_relative_seconds": 0.9410000000000004,
+        "requested_browser_seconds": 5.941000000000001,
+        "browser_time": 5.94,
+        "rgb": [
+          205,
+          160,
+          91
+        ]
+      },
+      {
+        "expected_frame": 5,
+        "action": "saved-event-marker",
+        "requested_relative_seconds": 0.4800000000000004,
+        "requested_browser_seconds": 5.48,
+        "browser_time": 5.48,
+        "rgb": [
+          145,
+          161,
+          89
+        ]
+      }
+    ],
+    "play_pause_seek_followed": true,
+    "manual_controls_paused_and_pinned": true,
+    "playback_preserved_marks": true,
+    "polling_preserved_dirty_draft": true,
+    "recording_switch_refused_stale_events": true,
+    "download_completed": true,
+    "download_sha256": "e2d73106d8015a3f6016653216d3a17da15472fe37477d07d8fbd5b8db29b107",
+    "download_matches_http_exactly": true,
+    "embedded_report_pngs_exact_rgb": 3,
+    "annotation_revision": 2,
+    "annotation_history_count": 2,
+    "second_upload_deleted": true,
+    "server_stopped": true,
+    "browser_errors": []
+  },
+  "failed_attempt_preserved": {
+    "path": "artifacts/browser-020/qa-v1",
+    "state": "failed",
+    "reason": "Browser native5second origin was incorrectly treated as relative0; fixed by conservative origin admission, not source timestamp mutation"
+  },
+  "independent_lifecycle_checks": {
+    "offset0": "passed",
+    "offset5": "passed",
+    "unsupported_clock_manual_fallback": "passed",
+    "delayed_image_and_max_one_auto_request": "passed",
+    "fatal_media_error_release": "simulated-passed",
+    "stale_detached_video": "passed"
+  },
+  "review": "autonomy/reports/review-020.md",
+  "training_performed": false,
+  "model_inference_performed": false,
+  "new_golf_accuracy_result": false,
+  "independent_human_labels": false,
+  "normal_model_available": false,
+  "pose_available": false,
+  "outcomes_available": false,
+  "advice": [],
+  "general_browser_clock_equivalence_validated": false,
+  "limitations": [
+    "Native displayed-frame samples verified on one original synthetic nine-frame H264/VFR fixture in Edge158 only",
+    "Clock endpoint admission remains approximate engineering logic; ambiguous/incompatible media cannot follow or seek previews",
+    "Audio, display rotation, other codecs/browsers and uploaded-golf reliability remain unvalidated",
+    "Canonical decoded images and explicit manual marks remain annotation evidence; no coaching admission"
+  ]
+}

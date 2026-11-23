@@ -1,0 +1,9 @@
+# Validation — execution020
+
+Completed independent product increment007b: approximate playback following with conservative native/relative clock admission, explicit pause/pin for exact canonical manual annotations, guarded stale/image/error lifecycles and optional reproducible local browser/download QA. Existing backend/research/dependency locks remain unchanged.
+
+Locked uv base sync/pytest:656passed21explicitoptional skips. Ruff backend/tests/scripts and browser JS syntax passed. Clean npm ci (zero vulnerabilities),23frontend tests,typecheck andproductionbuild passed. Three browser-harness admission checks require no installed browser in CI. Fresh review020 independently passedVFRoracle199000lookups, offset0/5/unsupported mocked lifecycle checks and final native artifact replay. Confirmed P2 origin handling and defensive fatal-error release were fixed before acceptance.
+
+Actual final browser QA jobac3819d5276b46368793635c4ee4eca7:9original visibly synthetic H264/VFR frames,native5..5.94seconds;5canvas samples independently match source IDs withinpresetRGBbound5, including savedTop seek at5.48. Report browser download completed; savedHTML equalsHTTP exactly;3embeddedPNGsexactsourceRGB. Correctionrevision2/history2,pause/pin/play/scrub/polling/switch/staleevents/delete passed. Failed initialqa-v1 remainsfailed/preserved; qa-v2passed andfinalqa-v3addsactualmarkerclock/imageassertion. Allownedservers/browsersclosed. No old model job was restarted.
+
+Evidence: browser-playback-020.json, review-020.md, docs/browser-playback.md. This is software behavior on one synthetic fixture/browser, not empirical golf/video-domain/pose/advice reliability, human labels, general clock equivalence, audio/rotation verification or a minimum-hardware result. Models/pose/outcomes/advice remainunavailable. FinalGitremote/CIidentity is recorded in the execution notification and ignoredcheckpoint; onlycoordinator performs Git.

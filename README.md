@@ -2,7 +2,7 @@
 
 Local golf video inspection, with a staged path to reproducible swing-event learning and defensible movement feedback. No paid API or cloud inference.
 
-**Current release: video inspection and manual event review.** Upload a trimmed video, select verified decoded frames for eight events, correct saved marks, review descriptive recording-time tempo, and export an HTML report with images and revision history. Files stay local and can be deleted. Automatic event inference, pose extraction, coaching and shot prediction remain unavailable. Real research event heads are trained and evaluated on one held-out GolfDB fold; app-inference validation remains unfinished. See [manual review and its limits](docs/manual-event-review.md).
+**Current release: video inspection and manual event review.** Upload a trimmed video, select verified decoded frames for eight events, correct saved marks, review descriptive recording-time tempo, and export an HTML report with images and revision history. Files stay local and can be deleted. Automatic event inference, pose extraction, coaching and shot prediction remain unavailable. Historical fold1 and three additional official-fold research comparisons are complete; app-inference validation remains unfinished. Video following is approximate; manual frame controls pause and pin canonical evidence. See [manual review](docs/manual-event-review.md) and [playback controls and browser check](docs/browser-playback.md).
 
 ## Setup and run
 

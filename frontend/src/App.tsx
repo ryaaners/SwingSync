@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Analysis } from './analysisTypes.ts';
 import EventReview from './EventReview.tsx';
 import { newerAnalysis } from './manualEvents.ts';
+import { createPlaybackClock, isCurrentPlaybackSource, type PlaybackClock, type PlaybackPosition } from './playbackTimeline.ts';
 
 const active = (item: Analysis) => ['queued', 'processing'].includes(item.status);
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
@@ -27,6 +28,50 @@ export default function App() {
   const input = useRef<HTMLInputElement>(null);
   const videoPlayer = useRef<HTMLVideoElement>(null);
   const selectionId = useRef<string | null>(null);
+  const [playback, setPlayback] = useState<PlaybackPosition | null>(null);
+  const playbackTimer = useRef<ReturnType<typeof window.setTimeout> | null>(null);
+  const pendingPlayback = useRef<{ id: string; element: HTMLVideoElement } | null>(null);
+  const lastPlaybackUpdate = useRef(0);
+  const playbackClock = useRef<{ id: string; fingerprint: string | undefined; clock: PlaybackClock | null } | null>(null);
+  function clockFor(id: string) {
+    if (selected?.id !== id) return null;
+    const fingerprint = selected.video?.sha256;
+    if (playbackClock.current?.id !== id || playbackClock.current.fingerprint !== fingerprint) {
+      playbackClock.current = { id, fingerprint, clock: createPlaybackClock(selected.video) };
+    }
+    return playbackClock.current.clock;
+  }
+  useEffect(() => {
+    setPlayback(previous => previous?.recordingId === selected?.id ? previous : null);
+    lastPlaybackUpdate.current = 0;
+    return () => {
+      if (playbackTimer.current !== null) window.clearTimeout(playbackTimer.current);
+      playbackTimer.current = null; pendingPlayback.current = null; playbackClock.current = null;
+    };
+  }, [selected?.id]);
+
+  function publishPlayback(id: string, element: HTMLVideoElement, immediate = false) {
+    if (!isCurrentPlaybackSource(id, selectionId.current, element, videoPlayer.current)) return;
+    pendingPlayback.current = { id, element };
+    const flush = () => {
+      playbackTimer.current = null;
+      const pending = pendingPlayback.current;
+      pendingPlayback.current = null;
+      if (!pending || !isCurrentPlaybackSource(pending.id, selectionId.current, pending.element, videoPlayer.current)) return;
+      const media = pending.element;
+      lastPlaybackUpdate.current = performance.now();
+      const clockOffset = clockFor(pending.id)?.offsetFor(media.duration, media.currentTime) ?? null;
+      setPlayback({ recordingId: pending.id, clockOffset, seconds: clockOffset === null ? null : media.currentTime - clockOffset,
+        playing: !media.error && !media.paused && !media.ended, seeking: !media.error && media.seeking });
+    };
+    // Coalesce ordinary playback to four canonical cursor updates per second.
+    // Lifecycle boundaries flush the latest position immediately, including the final pause/seek.
+    const delay = Math.max(0, 250 - (performance.now() - lastPlaybackUpdate.current));
+    if (immediate || delay === 0) {
+      if (playbackTimer.current !== null) window.clearTimeout(playbackTimer.current);
+      flush();
+    } else if (playbackTimer.current === null) playbackTimer.current = window.setTimeout(flush, delay);
+  }
   const [view, setView] = useState('face-on');
   const [handedness, setHandedness] = useState('right');
   const [club, setClub] = useState('7 iron');
@@ -101,9 +146,14 @@ export default function App() {
     if (selectionId.current === id) setSelected(previous => newerAnalysis(previous, result));
     return result;
   }
-  function seekPreview(seconds: number) {
-    if (!videoPlayer.current || !Number.isFinite(seconds)) return;
-    videoPlayer.current.currentTime = seconds;
+  function seekPreview(id: string, seconds: number) {
+    const element = videoPlayer.current;
+    if (!element || !isCurrentPlaybackSource(id, selectionId.current, element, videoPlayer.current)) return;
+    element.pause();
+    // Re-admit from live metadata; a previous snapshot may predate durationchange.
+    const offset = clockFor(id)?.offsetFor(element.duration, element.currentTime) ?? null;
+    if (offset !== null && Number.isFinite(seconds) && seconds >= 0) element.currentTime = offset + seconds;
+    publishPlayback(id, element, true);
   }
 
   return <div className="app-shell">
@@ -125,10 +175,21 @@ export default function App() {
         {error && <div className="notice error" role="alert">{error}</div>}
         {selected ? <section className="review-layout">
           <div className="review-media"><div className="card video-card"><div className="card-heading"><span className="step">01</span><h2>{label(selected)}</h2><span className="badge">{selected.status === 'completed' ? 'Inspected' : selected.status}</span></div>
-            {selected.status === 'completed' ? <video ref={videoPlayer} key={selected.id} src={`/api/analyses/${encodeURIComponent(selected.id)}/video`} controls preload="metadata" aria-label="Uploaded swing recording" onError={() => setError('This browser cannot play the uploaded format. The recording may still be valid; try an MP4 encoded with H.264 for playback.')} /> : <div className="processing" role="status"><div className="processing-ring" aria-hidden="true">{active(selected) ? '↻' : '!'}</div><h3>{active(selected) ? 'Inspecting your recording' : 'Recording could not be inspected'}</h3><p>{selected.error || 'Checking video frames and preserving their recorded timestamps.'}</p>{active(selected) && <progress max="100" value={selected.progress || 0} />}</div>}
+            {selected.status === 'completed' ? <video ref={videoPlayer} key={selected.id} src={`/api/analyses/${encodeURIComponent(selected.id)}/video`} controls preload="metadata" aria-label="Uploaded swing recording"
+              onTimeUpdate={event => publishPlayback(selected.id, event.currentTarget)}
+              onPlay={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onPlaying={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onSeeking={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onSeeked={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onPause={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onEnded={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onLoadedMetadata={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onDurationChange={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onLoadedData={event => publishPlayback(selected.id, event.currentTarget, true)}
+              onError={event => { if (isCurrentPlaybackSource(selected.id, selectionId.current, event.currentTarget, videoPlayer.current)) { publishPlayback(selected.id, event.currentTarget, true); setError('This browser cannot play the uploaded format. The recording may still be valid; try an MP4 encoded with H.264 for playback.'); } }} /> : <div className="processing" role="status"><div className="processing-ring" aria-hidden="true">{active(selected) ? '↻' : '!'}</div><h3>{active(selected) ? 'Inspecting your recording' : 'Recording could not be inspected'}</h3><p>{selected.error || 'Checking video frames and preserving their recorded timestamps.'}</p>{active(selected) && <progress max="100" value={selected.progress || 0} />}</div>}
             <div className="video-caption"><span>Original recording · {selected.metadata?.camera_view?.replaceAll('-', ' ') || view}</span><span>{selected.metadata?.handedness || handedness}-handed</span></div>
           </div>
-          {selected.status === 'completed' && <EventReview key={selected.id} analysis={selected} onSave={saveEvents} onSeek={seekPreview} onReload={reloadEvents} />}
+          {selected.status === 'completed' && <EventReview key={selected.id} analysis={selected} onSave={saveEvents} onSeek={seconds => seekPreview(selected.id, seconds)} playback={playback?.recordingId === selected.id ? playback : null} onReload={reloadEvents} />}
           </div>
           <aside className="review-details"><section className="card details-card"><p className="eyebrow">RECORDING DETAILS</p><h2>What we can verify</h2>{selected.video ? <dl><div><dt>Duration</dt><dd>{selected.video.duration_seconds.toFixed(2)} s</dd></div><div><dt>Decoded frames</dt><dd>{selected.video.frame_count.toLocaleString()}</dd></div><div><dt>Resolution</dt><dd>{selected.video.width} × {selected.video.height}</dd></div><div><dt>Club</dt><dd>{selected.metadata?.club || 'Not specified'}</dd></div><div><dt>Mirrored recording</dt><dd>{selected.metadata?.mirrored ? 'Yes' : 'No'}</dd></div></dl> : <p className="muted">Details appear after the video is inspected.</p>}</section>
             <section className="capability"><span className="small-icon" aria-hidden="true">◷</span><h3>Swing analysis unavailable</h3><p>{selected.model?.reason || 'A validated swing-event model is not installed yet.'}</p><p>You can mark events yourself using decoded frames. Automatic events, pose measurements and coaching still require validation. No shot predictions are enabled.</p></section>

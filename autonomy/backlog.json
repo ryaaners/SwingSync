@@ -653,7 +653,9 @@
         "Evidence-based resume claims only"
       ],
       "status": "pending",
-      "validation_evidence": []
+      "validation_evidence": [
+        "020completed007bmanualplayback+syntheticnativebrowserdownloadverification;limitedsoftwarecheckonly,fullintegratedpermittedgolf/empiricalvalidationremainrequired"
+      ]
     },
     {
       "id": "007a",
@@ -676,6 +678,29 @@
         "Freshindependentreview104tests+actualnativePTS/3PNGexactRGB/history/restart/delete/childcleanup;fivefindingsresolved",
         "BrowserbuiltUI/H264ready4/canonicalTopindex5works;reportHTTP200;downloadcompletionnotcaptured;no nativesync/accuracy/minhardwareclaims",
         "Dockerabsent,containerunverifiedoptional;local-reproduction-014.json;docs/local-demo.md"
+      ]
+    },
+    {
+      "id": "007b",
+      "title": "Manual playback following and browser report-download software verification",
+      "dependencies": [
+        "004b",
+        "007a"
+      ],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Native play/pause/seek updates manual review from actual relative VFR intervals; no FPS reconstruction or general browser/nativeclock equivalence claim",
+        "Manualframe/slider/eventselection pauses and pins exact canonical frame; playback cannot mutate drafts/revisions or bypass loadedimage/conflict/playing guards",
+        "Recording changes/stale events reset or refuse updates; bounded canonical-image work and lifecycle cleanup",
+        "Actual isolated browser syntheticH264/nonzeroVFR play/scrub/manualpin/switch and report download savedbytes verified, distinct from accuracy",
+        "Relevant checks/fresh independent review/durable evidence and verified GitHub checkpoint; empirical model/pose/coaching gates remain closed"
+      ],
+      "validation_evidence": [
+        "020conservative unique0/nativeorigin endpoint admission and actualVFRintervalmapping; manualselectionpause/pin,draft/historypreservation,staleelementguards,4Hz/oneautomaticPNG;ambiguousclockfallback",
+        "656lockedbasepass21skip,frontend23/typecheck/build,Ruff/JSsyntax;3harnessadmissiontests;freshindependentreview020P2clockoriginfixanddefensivemediaerrorreleaseaccepted",
+        "ActualEdge158/Playwright1.62.1synthetic9frameH264native5..5.94QAjobac3819d5276b46368793635c4ee4eca7;5canvaschecksincludingnative5.48eventseek,independentlyreplayedpixels/PTS",
+        "Actualbrowserdownloadsavedbytes==HTTP;3reportPNGsexactRGB,manualrevision2/history2,polling/pin/switch/delete/noerrors/servercleanup;firstfailedqa-v1retained;browser-playback-020.json",
+        "NoMLtraining/inference/humanlabels/newaccuracy;normalmodels/pose/outcomes/adviceclosed;generalbrowser/audio/rotation/domainequivalencenotclaimed"
       ]
     }
   ]
