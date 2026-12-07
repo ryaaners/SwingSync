@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "execution": "021",
+  "date": "2026-12-07",
+  "scope": "permitted-media-acquisition-and-clean-event-reference-collection-software",
+  "base_commit": "c6e8ab61a934979964271773c8d8be724f8546b4",
+  "dataset": {
+    "doi": "10.7910/DVN/LCCLLW",
+    "dataset_id": 13434610,
+    "version": "4.0",
+    "dataset_version_id": 746798,
+    "license": "CC0-1.0",
+    "source_url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LCCLLW",
+    "convenience_sample": true,
+    "unseen_golfer_claim": false,
+    "source_capture_clock_validated": false
+  },
+  "acquisition": {
+    "manifest_path": "data/review-021/multisensegolf/manifest.json",
+    "manifest_sha256": "da7d2c493c9322f7e53c557bf35cace1ddebf31ca1e4ebb255b324c8581ad135",
+    "metadata_sha256": "4178d23e8f0dbfd41dce6a578e6ea309898028e5c3dd476a23d4364d2a6e3d50",
+    "video_count": 6,
+    "sidecar_count": 6,
+    "video_bytes": 31587210,
+    "all_member_bytes": 31648775,
+    "native_frames": 630,
+    "full_archive_checksum_verified": false,
+    "resumed_receipts_without_original_range_witnesses": [
+      "P01",
+      "P02",
+      "P07",
+      "P09",
+      "P10"
+    ]
+  },
+  "review_pack": {
+    "path": "artifacts/review-021/offline-v3",
+    "pack_id": "8cfc512b1c94833ee3a8c4832a06bea540aae4547c4aac08f191a1931fba0c9a",
+    "pack_sha256": "7cd75532ca831dfabf591042c74664074bfe2861e0b9463811cc98cb9740f724",
+    "index_sha256": "0a87692f6a55ae6c664bc365025c7b76583131bf63078a644f3e149a5c3f7eb2",
+    "builder_sha256": "b8cdec77f8ad651a744e8d59d58f632e65f9ed9dd67de2cdd28def33bda4bd93",
+    "protocol_sha256": "ec3c09c4b163770b12f05649aefd5041aa7dce3bca11ffe7ed4470c9341d568b",
+    "input_manifest_sha256": "9561d793af8e79423642c0531048e370e9c034cb6d75a7fe69d576c7d618d999",
+    "jpeg_frames": 630,
+    "jpeg_bytes": 26707595,
+    "integer_timestamp_encoding": "decimal strings",
+    "original_video_bytes_unchanged": true,
+    "model_outputs_included": false,
+    "dataset_impact_or_outcome_annotations_included": false,
+    "pose_outputs_included": false,
+    "human_labels_collected": 0,
+    "initial_event_slots_per_session": 48,
+    "all_events_initially_null": true,
+    "all_review_attestations_initially_false": true,
+    "repeat_design": "initially-empty-same-person-A-and-B; not independent expert gold",
+    "playback_copies": "silent lossy H264; every exact relative rational PTS/frame correspondence verified; browser clocks do not choose annotation frames"
+  },
+  "clips": [
+    {
+      "id": "msg-P01-Swing01",
+      "participant_id": "P01",
+      "shot_id": "Swing01",
+      "video_sha256": "24052070d4f7f8d36cf0bff568ff82996e015aa1e93654228acf23197e517ebb",
+      "inventory_sha256": "1607a1a1b6e9009b6cf013ac8ddadad0ca3c46524e69db0646595be48a731478",
+      "frames": 88,
+      "coded_raster": [
+        640,
+        480
+      ],
+      "first_pts": "0",
+      "last_pts": "44544",
+      "time_base": [
+        "1",
+        "15360"
+      ],
+      "playback_sha256": "174742af28a9ad430015739b51f47cfe514c72cdd2141507f7a09bebb5ae5f0f",
+      "camera_view": "unknown",
+      "mirrored": "unknown",
+      "club": "unknown",
+      "handedness_source_declaration": "right"
+    },
+    {
+      "id": "msg-P02-Swing01",
+      "participant_id": "P02",
+      "shot_id": "Swing01",
+      "video_sha256": "fa628710cc2944f42b5107fa8ff08c117e636cbf0ab0dbc7aad5efb33fc7b8c6",
+      "inventory_sha256": "35826e97ea8803aaa24f3783282c2f7251a1b2508bd698f47eff4d346eecc21b",
+      "frames": 112,
+      "coded_raster": [
+        640,
+        480
+      ],
+      "first_pts": "0",
+      "last_pts": "56832",
+      "time_base": [
+        "1",
+        "15360"
+      ],
+      "playback_sha256": "e2d7bd1b20827a746be043fd8d8cf5cbf28d8a8a7c9071c223764bc37903f670",
+      "camera_view": "unknown",
+      "mirrored": "unknown",
+      "club": "unknown",
+      "handedness_source_declaration": "right"
+    },
+    {
+      "id": "msg-P07-Swing01",
+      "participant_id": "P07",
+      "shot_id": "Swing01",
+      "video_sha256": "f76b18a046758149d56f8f84d71663ed3bcdfd7f5edadfb60132f3f51555091f",
+      "inventory_sha256": "26c7c38bdeed6bcd4ca1d6cdcaae6f65cf46c74c99b8bfac005684a6003db74f",
+      "frames": 95,
+      "coded_raster": [
+        640,
+        480
+      ],
+      "first_pts": "0",
+      "last_pts": "48128",
+      "time_base": [
+        "1",
+        "15360"
+      ],
+      "playback_sha256": "aaadda8c31944c17da1bd185de51c45f39b3cecd8e6dc4eea83ab3c03a8d9025",
+      "camera_view": "unknown",
+      "mirrored": "unknown",
+      "club": "unknown",
+      "handedness_source_declaration": "right"
+    },
+    {
+      "id": "msg-P09-Swing01",
+      "participant_id": "P09",
+      "shot_id": "Swing01",
+      "video_sha256": "ed0c64a23e462e071ac5ea8f1a733817f46da966f5ce132b118563f5eccacc76",
+      "inventory_sha256": "259205c5c818d2a6aeb2f1e0b43dd9ba781b75dcfac74ccf340d77fbf3079c67",
+      "frames": 93,
+      "coded_raster": [
+        640,
+        480
+      ],
+      "first_pts": "0",
+      "last_pts": "47104",
+      "time_base": [
+        "1",
+        "15360"
+      ],
+      "playback_sha256": "c40020014cce6d667322320e8fb4697b2c92a1fe4e1d5efb9f9ae51ee79d2e78",
+      "camera_view": "unknown",
+      "mirrored": "unknown",
+      "club": "unknown",
+      "handedness_source_declaration": "right"
+    },
+    {
+      "id": "msg-P10-Swing01",
+      "participant_id": "P10",
+      "shot_id": "Swing01",
+      "video_sha256": "c67ac42d57e40b18244e8d3b3b2633bcbb021fa7fb2fa8d92cfce35543bceaf9",
+      "inventory_sha256": "bb7263f48149812ae08ddf7ee77bf3e479b8065758336e79e5a77726b21b1545",
+      "frames": 85,
+      "coded_raster": [
+        640,
+        480
+      ],
+      "first_pts": "0",
+      "last_pts": "43008",
+      "time_base": [
+        "1",
+        "15360"
+      ],
+      "playback_sha256": "1a90cffa89a12623c1b58d16c1d61f20f13dcd6211af579cb5928be096ea1621",
+      "camera_view": "unknown",
+      "mirrored": "unknown",
+      "club": "unknown",
+      "handedness_source_declaration": "right"
+    },
+    {
+      "id": "msg-P17-Swing01",
+      "participant_id": "P17",
+      "shot_id": "Swing01",
+      "video_sha256": "a3a2d47f1f3b8f5b400acd5da4a278590ac2e2cd13dce739a44b0a89d3a36d8b",
+      "inventory_sha256": "f06f8157e691924ace6343ca8c1773e3a2807dac082bf5b5a048bd3da376fa7c",
+      "frames": 157,
+      "coded_raster": [
+        640,
+        480
+      ],
+      "first_pts": "0",
+      "last_pts": "79872",
+      "time_base": [
+        "1",
+        "15360"
+      ],
+      "playback_sha256": "346779a4254a3373e58e0eac79955ff3c188a877240fdd34ca4432a8d2338e84",
+      "camera_view": "unknown",
+      "mirrored": "unknown",
+      "club": "unknown",
+      "handedness_source_declaration": "right"
+    }
+  ],
+  "checks": {
+    "locked_offline_sync": "passed; 40 resolved/24 audited",
+    "base_pytest": {
+      "passed": 693,
+      "skipped": 21
+    },
+    "new_targeted_tests": 37,
+    "ruff_backend_tests_scripts": "passed",
+    "frontend_tests": 23,
+    "clean_npm_install_typecheck_build": "passed",
+    "actual_browser": {
+      "kind": "software-browser-qa-not-human-labels",
+      "browser": "158.0.4370.61",
+      "pack_id": "8cfc512b1c94833ee3a8c4832a06bea540aae4547c4aac08f191a1931fba0c9a",
+      "clips": [
+        {
+          "id": "msg-P01-Swing01",
+          "ready": 4,
+          "video_error": null,
+          "frame_checks": [
+            0,
+            44,
+            87
+          ],
+          "slider_max": "87"
+        },
+        {
+          "id": "msg-P02-Swing01",
+          "ready": 4,
+          "video_error": null,
+          "frame_checks": [
+            0,
+            56,
+            111
+          ],
+          "slider_max": "111"
+        },
+        {
+          "id": "msg-P07-Swing01",
+          "ready": 4,
+          "video_error": null,
+          "frame_checks": [
+            0,
+            47,
+            94
+          ],
+          "slider_max": "94"
+        },
+        {
+          "id": "msg-P09-Swing01",
+          "ready": 4,
+          "video_error": null,
+          "frame_checks": [
+            0,
+            46,
+            92
+          ],
+          "slider_max": "92"
+        },
+        {
+          "id": "msg-P10-Swing01",
+          "ready": 4,
+          "video_error": null,
+          "frame_checks": [
+            0,
+            42,
+            84
+          ],
+          "slider_max": "84"
+        },
+        {
+          "id": "msg-P17-Swing01",
+          "ready": 4,
+          "video_error": null,
+          "frame_checks": [
+            0,
+            78,
+            156
+          ],
+          "slider_max": "156"
+        }
+      ],
+      "blank_events": 48,
+      "independent_human_labels": 0,
+      "untouched_finalization_refused": true,
+      "draft_download_complete": true,
+      "repeat_initially_blank": true,
+      "playback_does_not_select_frames": true,
+      "page_errors": []
+    },
+    "independent_review": "autonomy/reports/review-021.md",
+    "raw_qa_path": "artifacts/review-021/qa",
+    "actual_qa_reference_exports": "untouched DRAFT only; not human labels"
+  },
+  "supplementary_excluded_source": {
+    "path": "data/review-021/commons/kanagawa-2023.webm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Golf_swing_practice_-_Kanagawa_-_slow_motion_-_2023_June_13.webm",
+    "author": "Nesnad",
+    "license": "CC BY 4.0",
+    "sha256": "932a905e94a1ffa751b9daba8fc429ed7541761e9a227e578d9c01b9487957df",
+    "reason_excluded_from_primary_event_batch": "Starts after backswing begins; slow-motion capture rate unknown. No missing event was invented."
+  },
+  "remaining_gates": [
+    "Genuine model-blind human event entries and repeated-review disagreement",
+    "Camera/mirror/identity and broader view/source coverage, overlap review and fixed pre-inference scoring",
+    "Separate clean anatomical landmark references/empirical pose-measurement agreement",
+    "Integrated permitted real-video-to-report demonstration and portfolio release"
+  ],
+  "gates": {
+    "normal_automatic_events": false,
+    "pose_measurements_admitted": false,
+    "outcome_predictions_admitted": false,
+    "coaching_admitted": false
+  },
+  "jobs": {
+    "new_training": 0,
+    "new_model_inference": 0,
+    "completed_studies_repeated": false,
+    "acquisition_and_build_completed": true
+  }
+}

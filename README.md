@@ -54,6 +54,10 @@ Dataset, upstream code and weight licenses are separate; see the audit. No datas
 
 The [fixed folds2–4 study](docs/additional-folds-protocol.md) has a separate [full-training launcher](docs/full-fold-training.md). It authenticates the completed cache audit and both real smoke witnesses, initializes every head fresh, preserves source grouping and saves resumable epoch checkpoints. All six additional-fold heads completed20epochs each and passed independent saved-artifact review; [training evidence](autonomy/reports/additional-folds-training-018.json) records the interrupted-job recovery and immutable hashes. These outputs use inner-only model selection. The [outer evaluation runner](docs/additional-fold-evaluation.md) and [CPU latency runner](docs/additional-fold-latency.md) authenticate the completed study and preserve full replay evidence; the [completed comparison](docs/additional-fold-results.md) reports primary PCE of 56.02% for the temporal model versus 43.45% for the frame baseline across 1,050 additional outer clips. These research artifacts do not enable automatic coaching in the app. Consult [saved progress](autonomy/CURRENT_STATUS.md) before launching or continuing any job.
 
+## Human review batch
+
+A permitted six-participant MultiSenseGolf pilot is available locally for model-blind event review. The [review guide](docs/media-review.md) explains frame selection, uncertainty, separate repeat sessions and JSON export. [Source/license evidence](autonomy/reports/media-source-audit-021.md) distinguishes the CC0 dataset grant from its software and paper licenses. Originals and generated review assets remain outside Git; no human labels or new accuracy results are claimed.
+
 ## Prepare GolfDB research data
 
 Obtain the annotations and preprocessed clips from the [official GolfDB repository](https://github.com/wmcnally/golfdb), observe applicable terms and keep all data outside Git. SciPy is pinned in the project lock. From the repository root:

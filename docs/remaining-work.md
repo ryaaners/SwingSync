@@ -1,4 +1,4 @@
-# Work remaining after execution 020
+# Work remaining after execution 021
 
 Four major workstreams remain. The first source-grouped event-model training and fixed held-out comparison are complete; there is no need to restart them. The local app already supports upload, history/deletion, manual event correction, exact frame evidence, descriptive tempo and HTML reports. Offline pose extraction and its review/annotation workbench also run.
 
@@ -16,3 +16,5 @@ The precise external pose gate is independently reviewed landmarks and broader p
 Some gates can stay closed in the final credible project: poor outcome generalization or unavailable feature equivalence should leave outcome prediction out of normal coaching, with the separate research result reported honestly. Source-video/model redistribution rights do not arise from local research access. Live cameras, multi-swing detection, accounts, payments, professional similarity scores and cloud deployment remain outside the MVP.
 
 Execution020 adds manual playback following/pinning and completed download verification on one original synthetic nonzero/VFR H264 fixture in isolated Edge. This closes that narrow software-check gap, with ambiguous-clock fallback and independent pixel/report verification. It does not supply independent golf labels, empirical pose/input reliability, audio/rotation/other-browser correspondence or an integrated real-golf coaching demonstration. The four workstreams and their external gates remain.
+
+Execution021 acquired a first permitted six-participant MultiSenseGolf front-RGB pilot (630 native frames) and delivered a clean offline event-review batch with playable derivatives, exact source-frame navigation, empty A/B sessions and JSON export. See [review guide](media-review.md). This removes the need for the user to find initial review media. It remains a small single-view convenience sample with unverified mirror/camera conventions; no user labels, expert gold, repeat agreement or new accuracy results exist yet. The next step is genuine Session A review, followed later by a separate repeat and source/context admission. Pose landmark collection and independently reviewed agreement remain subsequent gates.

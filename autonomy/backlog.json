@@ -264,7 +264,8 @@
       ],
       "validation_evidence": [
         "Exact unblock:broader permitted recordings with credible conventions and independent reference event labels under a prospectively defined source-grouped protocol",
-        "Same-pixelTRAINparity on one golfer/source does not validate raw upload domain or calibrated confidence;currentheldoutfold cannot be tuned"
+        "Same-pixelTRAINparity on one golfer/source does not validate raw upload domain or calibrated confidence;currentheldoutfold cannot be tuned",
+        "021 six-participant permitted front-RGB pilot and blank offline referencecollection ready; genuinehumanlabels/repeatdisagreement and broader view/identity/mirror/scoring admission still required, not fabricated"
       ]
     },
     {
@@ -574,7 +575,8 @@
       "validation_evidence": [
         "Exact unblock:independent reviewed reference annotations and broader permitted recordings with known camera/hand/mirror/identity conventions;currentpilot165emptytemplatesisnotlabeleddata",
         "010 tools collect and validate references but createzeroempiricalcoordinates;sourcegeometry/projectionformula tests donotestablishnativeaccuracy",
-        "Continue006groupedtabularresearchindependently;do notgeneratefakehumanlabelsorclaimcoachingreliability"
+        "Continue006groupedtabularresearchindependently;do notgeneratefakehumanlabelsorclaimcoachingreliability",
+        "021 six-participant permitted front-RGB pilot and blank offline referencecollection ready; genuinehumanlabels/repeatdisagreement and broader view/identity/mirror/scoring admission still required, not fabricated"
       ]
     },
     {
@@ -701,6 +703,27 @@
         "ActualEdge158/Playwright1.62.1synthetic9frameH264native5..5.94QAjobac3819d5276b46368793635c4ee4eca7;5canvaschecksincludingnative5.48eventseek,independentlyreplayedpixels/PTS",
         "Actualbrowserdownloadsavedbytes==HTTP;3reportPNGsexactRGB,manualrevision2/history2,polling/pin/switch/delete/noerrors/servercleanup;firstfailedqa-v1retained;browser-playback-020.json",
         "NoMLtraining/inference/humanlabels/newaccuracy;normalmodels/pose/outcomes/adviceclosed;generalbrowser/audio/rotation/domainequivalencenotclaimed"
+      ]
+    },
+    {
+      "id": "003g2-media",
+      "title": "Permitted raw-source pilot and model-blind manual event review delivery",
+      "dependencies": [
+        "003g3",
+        "004e1"
+      ],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Acquire actual permitted non-GolfDB-source originals with primary license and member integrity evidence; disclose sampling and source/person uncertainty",
+        "Preserve exact native PTS, separate camera CSV clocks, exclude annotation/outcomes/model outputs from review",
+        "Deliver usable offline blank event sessions, explicit uncertainty/omissions/repeat procedure and export without implying independent expert gold",
+        "Relevant software/browser checks and fresh independent review; durable evidence and GitHub checkpoint; empirical gates remain closed"
+      ],
+      "validation_evidence": [
+        "021 actualsixCC0originalMP4s+cameraCSV31,648,775bytes/630frames; primaryDataverse4.0 license/version and CRC/memberSHA/nativePTS independentlyverified; no fullZIPchecksum claim",
+        "Finaloffline-v3 pack8cfc512b1c94833ee3a8c4832a06bea540aae4547c4aac08f191a1931fba0c9a; protocolSHAec3c09c4...; originals/JPEGs/verifiedH264, blank48slots/session, no model/pose/impact/outcome labels",
+        "693basepass21skip/37newtargeted,lockeduvsync/Ruff/frontend23/build; independentreview021 resolved3P2findings and replayedall630source/proxyPTS; actual6browserplayback/18framechecks/emptydraftdownload passed",
+        "Humanreviewnotyetperformed; singleviewconveniencepilotnotgeneralization; all empirical serving/coaching gates closed; no newtraining/inference orcompletedjob repeats"
       ]
     }
   ]

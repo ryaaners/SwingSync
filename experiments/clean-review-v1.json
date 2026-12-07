@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "study_id": "clean-review-021-v1",
+  "created_date": "2026-12-07",
+  "purpose": "Acquire permitted raw-source convenience pilot and collect model-blind human event references; not benchmark or product admission",
+  "sources": [
+    {
+      "dataset": "MultiSenseGolf",
+      "doi": "10.7910/DVN/LCCLLW",
+      "version": "4.0",
+      "license": "CC0-1.0",
+      "participants": [
+        "P01",
+        "P02",
+        "P07",
+        "P09",
+        "P10",
+        "P17_1"
+      ],
+      "member": "Swing01/Front_View/RGB_Video.mp4"
+    }
+  ],
+  "selection": {
+    "timing": "Before any project model output on these sources",
+    "rule": "Fixed participant convenience sample, first swing/front RGB member; verify permissions, byte identity, native timestamps and visual completeness. Record exclusions. No model-based selection.",
+    "representative_sample": false,
+    "minimum_generalization_sample_claim": false,
+    "grouping": [
+      "dataset participant",
+      "source recording",
+      "shot including alternate views"
+    ],
+    "unseen_golfer_claim": false,
+    "overlap_policy": "New dataset identity is not proof of unseen golfer. Check source lineage and disclose unresolved person-level overlap before evaluation. Never mix any participant or duplicate shot across model selection/evaluation partitions."
+  },
+  "review": {
+    "task": "Select canonical source frame indices for eight swing events; leave genuinely unclear or absent events unmarked and explain uncertainty",
+    "events": [
+      "Address",
+      "Toe-up",
+      "Mid-backswing",
+      "Top",
+      "Mid-downswing",
+      "Impact",
+      "Mid-follow-through",
+      "Finish"
+    ],
+    "reference_convention": "GolfDB paper section 3: Address immediately before backswing begins; Finish immediately before final pose relaxes. Choose nearest visible source frame, document ambiguity or absence.",
+    "initial_labels": "empty",
+    "initial_reviewer_id": "empty",
+    "initial_blinding_attestation": false,
+    "initial_independent_placement_attestation": false,
+    "unknown_camera_mirror_club": "Remain unknown until truthfully reviewed; dataset front-view does not establish calibrated face-on alignment",
+    "handedness": "Dataset Swing Handedness Right is a source declaration, not manual confirmation or hand dominance",
+    "repeat": "Session A then separate initially empty Session B, ideally later without consulting A; record reviewer and session identities and whether same reviewer or second reviewer. No invented independence or expert qualification.",
+    "expert_ground_truth_claim": false,
+    "forbidden_inputs": [
+      "project predictions",
+      "MediaPipe overlays",
+      "GolfDB labels",
+      "dataset impact annotations",
+      "ball outcomes",
+      "other review session annotations"
+    ],
+    "preview": "Resized lossy source-frame images are event-navigation aids only; source pixels/raster/PTS remain identified. No pose-coordinate labels are collected by this increment.",
+    "pose_followup": "If admissible manual event references are later collected, prospectively select human Address/Top/Impact frames for separate clean anatomical landmark review; keep missing events explicit. Freeze pose sampling and agreement protocol before viewing pose output.",
+    "reference_url": "https://arxiv.org/html/1903.06528#S3"
+  },
+  "time_provenance": {
+    "authoritative": "Decoded integer PTS and rational time base of unchanged acquired MP4 member",
+    "preserve_full_inventory": true,
+    "integer_browser_encoding": "decimal strings",
+    "external_camera_csv": "Preserve separately; do not equate epoch camera timestamps with MP4 PTS without paired validation",
+    "physical_timing_validated": false,
+    "fps_reconstruction": false
+  },
+  "evaluation": {
+    "performed": false,
+    "next_gate": "Genuine completed human references, repeat disagreement and view/identity review, then separately freeze held-out scoring and tolerance/abstention policy before model exposure; no tuning against completed GolfDB test folds",
+    "automatic_models_available": false,
+    "pose_measurements_admitted": false,
+    "outcome_predictions_admitted": false,
+    "coaching_admitted": false
+  }
+}
